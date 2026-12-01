@@ -1,0 +1,864 @@
+<!doctype html>
+<!--
+  NOTES
+  Демонстрационная страница-концепт: Surface, Xbox, Windows 11, Microsoft 365.
+  Логотипы и продуктовые изображения принадлежат Microsoft и взяты из открытых
+  источников (Wikimedia Commons, официальные сайты microsoft.com и xbox.com).
+  Страница не является официальным сайтом Microsoft.
+  Шрифты: Instrument Sans + Public Sans (Google Fonts).
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft — Surface, Xbox, Windows 11</title>
+<meta name="description" content="Демонстрационная страница: Surface, Xbox, Windows 11 и Microsoft 365 в одном наборе.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --ink:#0C1012;
+    --paper:#F1F3F2;
+    --surface:#FFFFFF;
+    --tint:#E3EAEC;
+    --muted:#5B6562;
+    --muted-dark:#A4AEAB;
+    --line:rgba(12,16,18,.12);
+    --line-soft:rgba(12,16,18,.07);
+    --accent:#0A66B4;
+    --accent-deep:#084E88;
+    --light:#EDF1F0;
+
+    --step-0:clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+    --step-1:clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
+    --step-2:clamp(1.4rem, 1.15rem + 1vw, 2rem);
+    --step-3:clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+    --step-4:clamp(2.5rem, 1.1rem + 6.4vw, 6rem);
+
+    --pad:clamp(16px, 4.2vw, 44px);
+    --radius-tile:26px;
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Public Sans","Segoe UI",sans-serif;
+    font-size:var(--step-0);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{ font-family:"Instrument Sans","Segoe UI",sans-serif; font-weight:600; margin:0; }
+  p{ margin:0; max-width:68ch; text-wrap:pretty; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+
+  .wrap{ width:min(1240px,100%); margin-inline:auto; padding-inline:var(--pad); }
+
+  .skip{
+    position:absolute; left:-9999px; top:0; z-index:200;
+    background:var(--ink); color:var(--light);
+    padding:12px 18px; border-radius:0 0 10px 0;
+  }
+  .skip:focus{ left:0; }
+
+  /* ---------- disclaimer bar ---------- */
+  .gen-note{
+    display:block;
+    background:var(--ink);
+    color:var(--light);
+    font-size:.75rem;
+    line-height:1.35;
+    text-align:center;
+    padding:9px var(--pad);
+    border-bottom:1px solid rgba(255,255,255,.09);
+    transition:background .25s ease, color .25s ease;
+  }
+  .gen-note-text{
+    display:inline-flex; align-items:center; justify-content:center;
+    flex-wrap:wrap; gap:4px 6px; max-width:70ch;
+  }
+  .gen-note b{ font-weight:600; color:#fff; }
+  .gen-note .arrow{
+    font-variant-numeric:tabular-nums;
+    opacity:.62; transition:transform .25s var(--ease), opacity .25s ease;
+  }
+  .gen-note:hover{ background:#182024; }
+  .gen-note:hover .arrow{ opacity:1; transform:translate(2px,-2px); }
+
+  /* ---------- progress ---------- */
+  .progress{
+    position:fixed; top:0; left:0; height:2px; width:0;
+    background:var(--accent); z-index:120;
+    transition:width .1s linear;
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(241,243,242,.78);
+    backdrop-filter:saturate(180%) blur(18px);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease, box-shadow .3s ease;
+  }
+  .nav.is-scrolled{
+    background:rgba(241,243,242,.94);
+    border-bottom-color:var(--line-soft);
+    box-shadow:0 8px 30px rgba(12,16,18,.06);
+  }
+  .nav-inner{
+    display:flex; align-items:center; gap:clamp(16px,3vw,40px);
+    height:62px; transition:height .3s var(--ease);
+  }
+  .nav.is-scrolled .nav-inner{ height:52px; }
+  .nav-logo{ display:flex; align-items:center; }
+  .nav-logo img{ height:19px; width:auto; }
+
+  .nav-links{
+    display:flex; align-items:center; gap:clamp(14px,2.2vw,30px);
+    margin-left:auto; list-style:none; padding:0;
+  }
+  .nav-links a{ font-size:.8125rem; color:var(--muted); position:relative; padding:6px 2px; }
+  .nav-links a::after{
+    content:""; position:absolute; left:2px; right:2px; bottom:2px;
+    height:1px; background:currentColor; transform:scaleX(0);
+    transform-origin:left; transition:transform .28s var(--ease);
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a:hover::after{ transform:scaleX(1); }
+
+  .nav-buy{
+    font-size:.8125rem; font-weight:500;
+    padding:9px 18px; border:1px solid var(--line); border-radius:999px;
+    transition:background .22s ease, border-color .22s ease, transform .22s var(--ease);
+  }
+  .nav-buy:hover{ background:var(--surface); border-color:rgba(12,16,18,.24); transform:translateY(-1px); }
+  .menu-toggle{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding-top:clamp(48px,7vw,96px);
+    overflow:hidden;
+  }
+  .hero .wrap{ text-align:center; }
+  .hero-kicker{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:.8125rem; color:var(--muted);
+    border:1px solid var(--line);
+    border-radius:999px; padding:6px 15px;
+    margin-bottom:clamp(18px,2.6vw,30px);
+    background:rgba(255,255,255,.6);
+  }
+  .hero-kicker .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 0 rgba(10,102,180,.5);
+    animation:pulse 2.6s ease-out infinite;
+  }
+  .hero h1{
+    font-size:var(--step-4);
+    line-height:.92;
+    letter-spacing:-.05em;
+    margin-bottom:clamp(20px,2.6vw,30px);
+  }
+  .hero h1 .line{ display:block; overflow:hidden; }
+  .hero h1 .line span{
+    display:block;
+    animation:riseLine 1s var(--ease) both;
+  }
+  .hero h1 .line:nth-child(2) span{ animation-delay:.09s; }
+  .hero h1 .line:nth-child(3) span{ animation-delay:.18s; }
+
+  .hero-sub{
+    font-size:var(--step-1); color:var(--muted);
+    max-width:46ch; margin:0 auto clamp(26px,3.2vw,38px);
+    animation:fadeUp .9s var(--ease) .28s both;
+  }
+  .hero-actions{
+    display:flex; flex-wrap:wrap; justify-content:center;
+    gap:12px 26px; align-items:center;
+    animation:fadeUp .9s var(--ease) .38s both;
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:48px; padding:0 26px;
+    border-radius:999px; font-size:.9375rem; font-weight:500;
+    font-family:inherit;
+    transition:background .22s ease, border-color .22s ease, transform .22s var(--ease), box-shadow .22s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#fff; }
+  .btn-primary:hover{ background:var(--accent-deep); transform:translateY(-2px); box-shadow:0 10px 26px rgba(10,102,180,.28); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--surface); border-color:rgba(12,16,18,.24); transform:translateY(-2px); }
+
+  .text-link{
+    font-size:.9375rem; color:var(--accent);
+    text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;
+  }
+  .text-link:hover{ color:var(--accent-deep); }
+
+  .hero-visual{
+    margin-top:clamp(20px,3vw,36px);
+    position:relative;
+    height:clamp(240px, 42vh, 500px);
+    overflow:hidden;
+    will-change:transform;
+  }
+  .hero-visual img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center bottom;
+    transform:scale(1.4);
+    transform-origin:center bottom;
+  }
+  .hero-glow{
+    position:absolute; inset:auto 0 0; height:12%;
+    background:linear-gradient(to top, var(--paper), rgba(241,243,242,0));
+    pointer-events:none;
+  }
+  .hero-visual::before{
+    content:""; position:absolute; inset:0 0 auto; height:14%; z-index:1;
+    background:linear-gradient(to bottom, var(--paper), rgba(241,243,242,0));
+    pointer-events:none;
+  }
+
+  /* ---------- marquee ---------- */
+  .brands{
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    background:var(--surface);
+    padding-block:26px;
+    overflow:hidden;
+  }
+  .brands-track{
+    display:flex; align-items:center; gap:clamp(40px,6vw,80px);
+    width:max-content;
+    animation:marquee 34s linear infinite;
+  }
+  .brands:hover .brands-track{ animation-play-state:paused; }
+  .brands img{
+    height:22px; width:auto;
+    filter:grayscale(1); opacity:.5;
+    transition:opacity .3s ease, filter .3s ease;
+  }
+  .brands img:hover{ filter:grayscale(0); opacity:1; }
+  .brands img.wide{ height:17px; }
+
+  /* ---------- section ---------- */
+  .section{ padding-block:clamp(48px,7vw,104px); }
+  .section-head{ max-width:64ch; margin-bottom:clamp(28px,4vw,52px); }
+  .section-head h2{
+    font-size:var(--step-3); line-height:1.02; letter-spacing:-.032em;
+    margin-bottom:14px; text-wrap:balance;
+  }
+  .section-head p{ color:var(--muted); font-size:var(--step-1); }
+
+  /* ---------- tiles ---------- */
+  .promos{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(12px,1.4vw,20px); }
+  .tile{
+    position:relative;
+    display:grid; grid-template-rows:auto 1fr;
+    gap:clamp(18px,2.6vw,30px);
+    padding:clamp(24px,2.8vw,44px);
+    border-radius:var(--radius-tile);
+    min-height:clamp(360px,34vw,440px);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .tile h3{
+    font-size:clamp(1.5rem, 2.3vw, 2.25rem);
+    line-height:1.05; letter-spacing:-.03em;
+    margin-bottom:12px; text-wrap:balance;
+  }
+  .tile p{ font-size:clamp(.9375rem, 1.05vw, 1.0625rem); max-width:36ch; }
+  .tile-link{
+    display:inline-block; margin-top:18px; font-size:.9375rem;
+    text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;
+  }
+  .tile-link:hover{ opacity:.75; }
+  .tile > *{ position:relative; z-index:1; }
+
+  .tile--media{ color:var(--light); }
+  .tile--media .media{
+    position:absolute; inset:0; z-index:0;
+    width:100%; height:100%; object-fit:cover;
+    transition:transform 1.1s var(--ease);
+  }
+  .tile--media:hover .media{ transform:scale(1.045); }
+  .tile--media::after{
+    content:""; position:absolute; inset:0; z-index:0;
+    background:linear-gradient(180deg, rgba(8,11,13,.74) 0%, rgba(8,11,13,.5) 44%, rgba(8,11,13,.86) 100%);
+  }
+  .tile--media p{ color:#C9D2CF; }
+  .tile--media .tile-link{ color:#fff; }
+  .tile--media .tile-brand{ height:20px; width:auto; margin-bottom:20px; }
+
+  .tile--light{ background:var(--surface); border:1px solid var(--line-soft); }
+  .tile--light p{ color:var(--muted); }
+  .tile--light .tile-link{ color:var(--accent); }
+
+  .tile--tint{ background:var(--tint); }
+  .tile--tint p{ color:#47524F; }
+  .tile--tint .tile-link{ color:var(--accent-deep); }
+
+  .tile--ink{ background:var(--ink); color:var(--light); }
+  .tile--ink p{ color:var(--muted-dark); }
+  .tile--ink .tile-link{ color:#8FBBDF; }
+
+  .tile-visual{ align-self:end; justify-self:start; }
+  .tile-visual img{ max-height:120px; width:auto; }
+
+  .tile--tint .tile-art,
+  .tile--ink .tile-art{
+    align-self:end; justify-self:end;
+    opacity:.9;
+  }
+  .tile-art img{ height:74px; width:auto; }
+  .tile--ink .tile-art img{ filter:brightness(0) invert(1); }
+
+  .shot{
+    align-self:end;
+    border-radius:10px;
+    border:1px solid rgba(12,16,18,.1);
+    box-shadow:0 18px 40px rgba(12,16,18,.14);
+    overflow:hidden;
+    transform:translateY(6px);
+  }
+  .shot img{ width:100%; height:auto; }
+
+  /* ---------- windows ---------- */
+  .windows{ background:var(--surface); border-top:1px solid var(--line-soft); }
+  .win-grid{
+    display:grid; grid-template-columns:1.15fr .85fr;
+    gap:clamp(28px,5vw,72px); align-items:start;
+  }
+  .win-copy .logo-win{ height:26px; width:auto; margin-bottom:22px; }
+  .win-copy h2{
+    font-size:var(--step-3); line-height:1.02; letter-spacing:-.032em;
+    margin-bottom:16px; text-wrap:balance;
+  }
+  .win-copy > p{ color:var(--muted); font-size:var(--step-1); margin-bottom:clamp(24px,3vw,34px); }
+
+  .feature{ padding-block:22px; border-top:1px solid var(--line-soft); }
+  .feature:first-of-type{ border-top:0; padding-top:0; }
+  .feature h3{ font-size:clamp(1.15rem,1.5vw,1.45rem); letter-spacing:-.02em; margin-bottom:8px; }
+  .feature p{ color:var(--muted); font-size:.9375rem; max-width:46ch; }
+
+  .win-shot{
+    position:sticky; top:96px;
+    border-radius:14px;
+    border:1px solid var(--line-soft);
+    background:var(--paper);
+    padding:10px;
+    box-shadow:0 30px 70px rgba(12,16,18,.16);
+  }
+  .win-shot img{ border-radius:8px; width:100%; height:auto; }
+
+  /* ---------- stats ---------- */
+  .stats{ background:var(--paper); }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,3vw,40px); }
+  .stat{ border-top:2px solid var(--ink); padding-top:18px; }
+  .stat-value{
+    display:block;
+    font-family:"Instrument Sans",sans-serif; font-weight:600;
+    font-size:clamp(2.25rem,4.2vw,4.25rem);
+    line-height:.95; letter-spacing:-.045em;
+    margin-bottom:10px;
+  }
+  .stat-value small{ font-size:.42em; letter-spacing:-.02em; margin-left:2px; }
+  .stat-label{ font-size:.875rem; color:var(--muted); max-width:26ch; display:block; }
+
+  /* ---------- mega ---------- */
+  .mega{
+    position:relative;
+    background:var(--paper);
+    padding-block:clamp(36px,5vw,64px) clamp(56px,7vw,96px);
+    overflow:hidden;
+    border-top:1px solid var(--line-soft);
+  }
+  .mega-logo{ width:100%; max-width:1180px; height:auto; opacity:.96; }
+  .mega-copy{ margin:clamp(18px,3vw,30px) 0 0 auto; max-width:44ch; display:grid; gap:16px; justify-items:start; }
+  .mega-copy p{ color:var(--muted); font-size:var(--step-1); }
+
+  /* ---------- cta ---------- */
+  .cta{
+    position:relative;
+    background:var(--ink); color:var(--light);
+    padding-block:clamp(60px,8vw,120px);
+    text-align:center; overflow:hidden;
+  }
+  .cta h2{ font-size:var(--step-3); line-height:1.02; letter-spacing:-.035em; margin-bottom:16px; text-wrap:balance; }
+  .cta p{ color:#C3CDCA; font-size:var(--step-1); max-width:44ch; margin:0 auto clamp(26px,3vw,34px); }
+  .cta .hero-actions{ animation:none; }
+  .btn-light{ background:var(--light); color:var(--ink); }
+  .btn-light:hover{ background:#fff; transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,0,0,.35); }
+  .btn-outline{ border:1px solid rgba(237,241,240,.3); color:inherit; }
+  .btn-outline:hover{ border-color:rgba(237,241,240,.65); transform:translateY(-2px); }
+
+  /* ---------- footer ---------- */
+  .footer{ background:var(--surface); border-top:1px solid var(--line-soft); }
+  .footer-top{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding-block:clamp(28px,4vw,44px) 26px;
+    border-bottom:1px solid var(--line-soft);
+    flex-wrap:wrap;
+  }
+  .footer-top img{ height:18px; width:auto; opacity:.85; }
+  .footer-cols{
+    display:grid; grid-template-columns:repeat(5,1fr);
+    gap:clamp(20px,3vw,40px);
+    padding-block:clamp(28px,4vw,44px);
+  }
+  .footer h4{ font-family:"Public Sans",sans-serif; font-size:.8125rem; font-weight:600; margin-bottom:12px; }
+  .footer ul{ list-style:none; margin:0; padding:0; }
+  .footer li{ margin-bottom:8px; }
+  .footer li a{ font-size:.8125rem; color:var(--muted); }
+  .footer li a:hover{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+  .footer-legal{ border-top:1px solid var(--line-soft); padding-block:20px 30px; font-size:.75rem; color:var(--muted); line-height:1.65; }
+  .footer-legal nav{ display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:14px; }
+  .footer-legal a{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- reveal ---------- */
+  .js [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+  .js [data-reveal].is-in{ opacity:1; transform:none; }
+  .js [data-reveal][data-delay="1"]{ transition-delay:.08s; }
+  .js [data-reveal][data-delay="2"]{ transition-delay:.16s; }
+  .js [data-reveal][data-delay="3"]{ transition-delay:.24s; }
+
+  @keyframes riseLine{ from{ transform:translateY(105%); } to{ transform:translateY(0); } }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(10,102,180,.45); }
+    70%{ box-shadow:0 0 0 10px rgba(10,102,180,0); }
+    100%{ box-shadow:0 0 0 0 rgba(10,102,180,0); }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .win-grid{ grid-template-columns:1fr; }
+    .win-shot{ position:static; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+    .footer-cols{ grid-template-columns:repeat(3,1fr); }
+    .mega-copy{ margin-left:0; }
+  }
+
+  @media (max-width:720px){
+    .nav-links{
+      position:absolute; inset:62px 0 auto;
+      flex-direction:column; align-items:flex-start; gap:0;
+      background:rgba(241,243,242,.98);
+      border-bottom:1px solid var(--line-soft);
+      padding:10px var(--pad) 22px;
+      display:none;
+    }
+    .nav-links[data-open="true"]{ display:flex; }
+    .nav-links li{ width:100%; }
+    .nav-links a{ display:block; padding:12px 0; font-size:1rem; }
+    .menu-toggle{
+      display:inline-flex; align-items:center; justify-content:center;
+      margin-left:auto; min-height:40px; padding:0 16px;
+      background:transparent; border:1px solid var(--line);
+      border-radius:999px; font:inherit; font-size:.8125rem;
+      color:var(--ink); cursor:pointer;
+    }
+    .nav-buy{ margin-left:10px; }
+    .promos{ grid-template-columns:1fr; }
+    .tile{ min-height:0; }
+  }
+
+  @media (max-width:520px){
+    .stats-grid{ grid-template-columns:1fr; gap:26px; }
+    .footer-cols{ grid-template-columns:repeat(2,1fr); }
+    .btn{ width:100%; }
+    .hero-actions{ flex-direction:column; align-items:stretch; }
+    .text-link{ text-align:center; }
+    .brands img{ height:18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation:none !important; transition:none !important; }
+    [data-reveal]{ opacity:1; transform:none; }
+    .hero h1 .line span{ transform:none; }
+    .hero-visual{ transform:none !important; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="gen-note" href="https://github.com/JunDevX/page-copy" target="_blank" rel="noopener noreferrer"
+   title="Открыть репозиторий JunDevX/page-copy на GitHub">
+  <span class="gen-note-text">
+    Данный сайт как пример был сгенерирован <b>DeepSeek V4.1</b> со скиллом <b>JunDevX</b>
+    <span class="arrow" aria-hidden="true">&#8599;</span>
+  </span>
+</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="#top" aria-label="Microsoft — в начало страницы">
+      <img src="assets/logo-microsoft.svg" alt="Microsoft">
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Меню</button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#surface">Surface</a></li>
+      <li><a href="#xbox">Xbox</a></li>
+      <li><a href="#windows">Windows 11</a></li>
+      <li><a href="#office">Microsoft 365</a></li>
+      <li><a href="#support">Поддержка</a></li>
+    </ul>
+
+    <a class="nav-buy" href="#buy">Купить</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="surface">
+    <div class="wrap">
+      <span class="hero-kicker"><span class="dot" aria-hidden="true"></span>Windows 11 уже вышла</span>
+      <h1>
+        <span class="line"><span>Всё быстрее.</span></span>
+        <span class="line"><span>Всё тише.</span></span>
+        <span class="line"><span>Всё ближе.</span></span>
+      </h1>
+      <p class="hero-sub">Surface, Xbox и Windows 11 работают как один набор: те же файлы, та же учётная запись, меньше лишних движений.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#buy">Выбрать Surface</a>
+        <a class="text-link" href="#windows">Что нового в Windows 11</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <img src="assets/laptop-hinge.jpg" width="1600" height="900" alt="Surface Laptop: профиль корпуса из шлифованного металла" loading="eager">
+      <div class="hero-glow" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="brands" aria-label="Продукты Microsoft">
+    <div class="brands-track" id="brandsTrack">
+      <img src="assets/logo-microsoft.svg" alt="Microsoft">
+      <img class="wide" src="assets/logo-windows11.svg" alt="Windows 11">
+      <img src="assets/logo-surface.svg" alt="Surface" style="height:20px">
+      <img src="assets/logo-xbox.svg" alt="Xbox" style="height:26px">
+      <img src="assets/logo-microsoft.svg" alt="" aria-hidden="true">
+      <img class="wide" src="assets/logo-windows11.svg" alt="" aria-hidden="true">
+      <img src="assets/logo-surface.svg" alt="" aria-hidden="true" style="height:20px">
+      <img src="assets/logo-xbox.svg" alt="" aria-hidden="true" style="height:26px">
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Соберите набор под себя</h2>
+        <p>Каждый продукт покупается отдельно. Работают вместе с первого входа.</p>
+      </div>
+
+      <div class="promos">
+
+        <article class="tile tile--media" data-reveal>
+          <img class="media" src="assets/laptop-chassis.jpg" width="1600" height="900" alt="Корпус Surface Laptop крупным планом" loading="lazy">
+          <div>
+            <img class="tile-brand" src="assets/logo-surface.svg" alt="Surface" style="filter:brightness(0) invert(1)">
+            <h3>20 часов без розетки</h3>
+            <p>Surface Laptop 7: 1,34 кг, экран 13,8 дюйма и корпус без вентилятора.</p>
+            <a class="tile-link" href="#buy">Выбрать конфигурацию</a>
+          </div>
+          <div></div>
+        </article>
+
+        <article class="tile tile--media" id="xbox" data-reveal data-delay="1">
+          <img class="media" src="assets/xbox-dark.jpg" width="1920" height="1250" alt="Тёмная текстура с подсветкой" loading="lazy">
+          <div>
+            <img class="tile-brand" src="assets/logo-xbox.svg" alt="Xbox" style="filter:brightness(0) invert(1); height:34px">
+            <h3>4K при 120 кадрах</h3>
+            <p>Xbox Series X: 12 терафлопс, SSD на 1 ТБ и загрузка уровня за пару секунд.</p>
+            <a class="tile-link" href="#buy">Смотреть игры</a>
+          </div>
+          <div></div>
+        </article>
+
+        <article class="tile tile--media" data-reveal>
+          <img class="media" src="assets/pro-alcantara.jpg" width="1600" height="900" alt="Клавиатура Surface Pro крупным планом" loading="lazy">
+          <div>
+            <h3>Планшет, ноутбук и холст</h3>
+            <p>Surface Pro 11: отстёгивается клавиатура, подключается перо — и это уже другое устройство.</p>
+            <a class="tile-link" href="#buy">Сравнить модели</a>
+          </div>
+          <div></div>
+        </article>
+
+        <article class="tile tile--tint" id="office" data-reveal data-delay="1">
+          <div>
+            <h3>Office и 1 ТБ в облаке</h3>
+            <p>Microsoft 365: Word, Excel, PowerPoint и Outlook на пяти устройствах. Одна подписка.</p>
+            <a class="tile-link" href="#buy">Оформить подписку</a>
+          </div>
+          <div class="tile-art">
+            <img src="assets/office-icons.svg" alt="Word, Excel, PowerPoint, Outlook">
+          </div>
+        </article>
+
+        <article class="tile tile--ink" data-reveal>
+          <div>
+            <h3>Сотни игр по подписке</h3>
+            <p>Game Pass: новинки в день выхода, облачный запуск на телефоне и ПК.</p>
+            <a class="tile-link" href="#buy">Что входит</a>
+          </div>
+          <div class="tile-art">
+            <img src="assets/logo-xbox.svg" alt="Xbox" style="height:52px">
+          </div>
+        </article>
+
+        <article class="tile tile--tint" data-reveal data-delay="1">
+          <div>
+            <img src="assets/logo-windows11.svg" alt="Windows 11" style="height:20px;width:auto;margin-bottom:18px">
+            <h3>Система, которая не мешает</h3>
+            <p>Обновления ставятся, когда вы уходите. Окна разбираются по сетке. Файлы ищутся быстрее, чем вы вспомните папку.</p>
+            <a class="tile-link" href="#windows">Смотреть возможности</a>
+          </div>
+          <div></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section windows" id="windows">
+    <div class="wrap">
+      <div class="win-grid">
+        <div class="win-copy" data-reveal>
+          <img class="logo-win" src="assets/logo-windows11.svg" alt="Windows 11">
+          <h2>Всё на своих местах</h2>
+          <p>Три вещи, которые замечаешь в первый же день, — и к которым потом трудно вернуться от старой системы.</p>
+
+          <div class="feature">
+            <h3>Окна, которые слушаются</h3>
+            <p>Наведите курсор на кнопку развернуть и выберите готовую раскладку: два окна, три, четыре. Без перетаскивания по пикселям.</p>
+          </div>
+          <div class="feature">
+            <h3>Рабочие столы под задачу</h3>
+            <p>Отдельный стол для работы, отдельный для монтажа, отдельный для всего остального. Переключение — Ctrl + Win + стрелка.</p>
+          </div>
+          <div class="feature">
+            <h3>Проводник, который экономит клики</h3>
+            <p>Вкладки в проводнике, быстрый доступ к недавним файлам и поиск, который ищет по содержимому, а не только по имени.</p>
+          </div>
+        </div>
+
+        <div class="win-shot" data-reveal data-delay="1">
+          <img src="assets/win11-explorer.png" width="1267" height="777" alt="Снимок экрана: проводник Windows 11" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats">
+    <div class="wrap stats-grid">
+      <div class="stat" data-reveal>
+        <span class="stat-value"><span data-count="22">22</span> ч</span>
+        <span class="stat-label">автономной работы Surface Laptop 7</span>
+      </div>
+      <div class="stat" data-reveal data-delay="1">
+        <span class="stat-value"><span data-count="120">120</span> Гц</span>
+        <span class="stat-label">частота экрана Surface Pro 11</span>
+      </div>
+      <div class="stat" data-reveal data-delay="2">
+        <span class="stat-value"><span data-count="12">12</span></span>
+        <span class="stat-label">терафлопс мощности в Xbox Series X</span>
+      </div>
+      <div class="stat" data-reveal data-delay="3">
+        <span class="stat-value"><span data-count="1">1</span> ТБ</span>
+        <span class="stat-label">OneDrive в подписке Microsoft 365</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mega" aria-labelledby="megaTitle">
+    <div class="wrap">
+      <h2 id="megaTitle" style="position:absolute;left:-9999px">Surface</h2>
+      <img class="mega-logo" src="assets/logo-surface.svg" alt="Surface" width="924" height="272" data-reveal>
+      <div class="mega-copy" data-reveal data-delay="1">
+        <p>Тонкий корпус, экран на 120 Гц и запас хода на целый рабочий день. Плюс клавиатура, которая не мешает, когда вы держите устройство в руках.</p>
+        <a class="text-link" href="#buy">Выбрать Surface</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="buy">
+    <div class="wrap">
+      <h2 data-reveal>Соберите свой набор</h2>
+      <p data-reveal data-delay="1">Одна учётная запись связывает устройство, подписку и игры. Начните с любого пункта — остальное подтянется.</p>
+      <div class="hero-actions" data-reveal data-delay="2">
+        <a class="btn btn-light" href="#products">Купить Surface</a>
+        <a class="btn btn-outline" href="#office">Оформить Microsoft 365</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="support">
+  <div class="wrap">
+    <div class="footer-top">
+      <img src="assets/logo-microsoft.svg" alt="Microsoft">
+      <span style="font-size:.8125rem;color:var(--muted)">Демонстрационный макет</span>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <h4>Магазин</h4>
+        <ul>
+          <li><a href="#surface">Surface</a></li>
+          <li><a href="#xbox">Xbox</a></li>
+          <li><a href="#products">Аксессуары</a></li>
+          <li><a href="#buy">Подарочные карты</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Surface</h4>
+        <ul>
+          <li><a href="#surface">Laptop</a></li>
+          <li><a href="#products">Pro</a></li>
+          <li><a href="#products">Go</a></li>
+          <li><a href="#products">Аксессуары</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Xbox</h4>
+        <ul>
+          <li><a href="#xbox">Консоли</a></li>
+          <li><a href="#xbox">Game Pass</a></li>
+          <li><a href="#xbox">Игры</a></li>
+          <li><a href="#xbox">Контроллеры</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Программы</h4>
+        <ul>
+          <li><a href="#windows">Windows 11</a></li>
+          <li><a href="#office">Microsoft 365</a></li>
+          <li><a href="#office">OneDrive</a></li>
+          <li><a href="#windows">Copilot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <ul>
+          <li><a href="#support">Справка</a></li>
+          <li><a href="#support">Гарантия</a></li>
+          <li><a href="#support">Статус сервисов</a></li>
+          <li><a href="#support">Связаться с нами</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Демонстрационный макет. Страница сделана как пример дизайна и не является официальным сайтом Microsoft. Логотипы и изображения продуктов принадлежат Microsoft; они использованы здесь только для иллюстрации.</p>
+      <nav aria-label="Правовая информация">
+        <a href="#top">Наверх</a>
+        <a href="#support">Конфиденциальность</a>
+        <a href="#support">Условия использования</a>
+        <a href="#support">Карта сайта</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var nav = document.getElementById('nav');
+    var progress = document.getElementById('progress');
+    var heroVisual = document.getElementById('heroVisual');
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      if (nav) nav.classList.toggle('is-scrolled', y > 12);
+      if (heroVisual && !reduce && y < 900) {
+        heroVisual.style.transform = 'translateY(' + (y * 0.07).toFixed(2) + 'px)';
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var reveals = document.querySelectorAll('[data-reveal]');
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16, rootMargin: '0px 0px -60px 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    }
+
+    var counters = document.querySelectorAll('[data-count]');
+    if (!reduce && 'IntersectionObserver' in window && counters.length) {
+      var co = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var target = parseFloat(el.getAttribute('data-count'));
+          var start = performance.now();
+          var duration = 1100;
+          function tick(now) {
+            var p = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          co.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(function (el) {
+        el.textContent = '0';
+        co.observe(el);
+      });
+    }
+
+    var toggle = document.querySelector('.menu-toggle');
+    var links = document.getElementById('nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', function () {
+        var open = links.getAttribute('data-open') === 'true';
+        links.setAttribute('data-open', String(!open));
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+      links.addEventListener('click', function (event) {
+        if (event.target.tagName === 'A' && window.matchMedia('(max-width: 720px)').matches) {
+          links.setAttribute('data-open', 'false');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
